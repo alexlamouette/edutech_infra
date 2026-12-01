@@ -1,0 +1,20 @@
+dn: cn=technique,ou=groupes,dc=edutech,dc=lan
+objectClass: top
+objectClass: posixGroup
+cn: technique
+gidNumber: 2001
+description: Personnel technique
+
+dn: cn=enseignants,ou=groupes,dc=edutech,dc=lan
+objectClass: top
+objectClass: posixGroup
+cn: enseignants
+gidNumber: 2002
+description: Profs
+
+dn: cn=etudiants,ou=groupes,dc=edutech,dc=lan
+objectClass: top
+objectClass: posixGroup
+cn: etudiants
+gidNumber: 2003
+description: Etudiants
