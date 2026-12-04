@@ -1,0 +1,55 @@
+services:
+#portail web
+  web-portal:
+    image: nginx:alpine
+    container_name: edutech-web
+    ports:
+      - "80:80"
+    networks:
+      - reseau-frontend
+    depends_on:
+      - api-backend
+    restart: unless-stopped
+
+#api backend
+  api-backend:
+    build: ./backend
+    environment:
+      - DB_HOST=db-postgres
+      - DB_USER=admin_app
+      - DB_PASSWORD=${DB_PASS}
+    networks:
+      - reseau-frontend
+      - reseau-backend
+    depends_on:
+      db-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+#db
+  db-postgres:
+    image: postgres:16-alpine
+    container_name: edutech-db
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASS}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - reseau-backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+    reseau-frontend:
+    reseau-backend:
+      internal: true
+
+volumes:
+    pgdata:
+
